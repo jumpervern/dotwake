@@ -1,22 +1,42 @@
-# Dotwake
+# Dotwake · v0.1
 
-**Turn a photo into ink dots. Brush past them and they wake.** · [中文](README.md)
+[中文](README.md) · [Download the skill](https://github.com/jumpervern/dotwake/releases/download/v0.1.0/dotwake-skill-v0.1.0.zip) · [Release notes](https://github.com/jumpervern/dotwake/releases/tag/v0.1.0)
 
-Dotwake is a Codex skill for interactive halftone printmaking. It picks out the shapes that make a subject recognizable, leaves quiet areas unprinted, and redraws the image in dots. The default palette is blue ink on cream paper. Brush across the print with a mouse or a finger: nearby dots scatter into characters and settle back into place.
+**A Codex skill for turning photographs into interactive halftone prints.** A lighthouse reads from its silhouette; a face needs the line of an eyelid. Dotwake starts by deciding which details a picture can lose. It makes a value study, then redraws the remaining shapes in ink dots. Brush across the finished print and the dots briefly scatter into characters.
 
-![A blue halftone paper boat. Dots scatter across the hull and a ripple spreads through the water.](examples/paper-boat/preview.gif)
+## Four photo studies
 
-*Paper Wake* is an original geometric illustration made for this repository. Compare the [input](examples/paper-boat/source.png), [value study](examples/paper-boat/values.png), and [halftone print](examples/paper-boat/print.png). To try it, download the repository and open [interactive.html](examples/paper-boat/interactive.html) in a browser. It works offline. Focus the canvas with Tab; Enter demonstrates the effect and Space pauses it. The page starts paused if reduced motion is enabled.
+The GIFs show the motion. Select a picture for the full-size print, or download the interactive HTML and open it in a browser. Each page works offline.
 
-## Try your own photo
+| Lighthouse | Leaf Shadow |
+| :--- | :--- |
+| [<img src="examples/lighthouse/preview.gif" alt="Lighthouse — animated halftone study" width="270">](examples/lighthouse/print.png) | [<img src="examples/leaf-shadow/preview.gif" alt="Leaf Shadow — animated halftone study" width="270">](examples/leaf-shadow/print.png) |
+| The lantern windows and the edge of the breakwater carry the silhouette. Brush the tower to scatter its pale dots, or tap the sea to make a ripple. | The gaps between the fingers and the tips of the leaf stay sharp. Wall grain drops away, and the leaf shadow sways around its stem. |
+| [Value study](examples/lighthouse/values.png) · [Print](examples/lighthouse/print.png) · [Download interactive HTML](https://github.com/jumpervern/dotwake/releases/download/v0.1.0/lighthouse.html) | [Value study](examples/leaf-shadow/values.png) · [Print](examples/leaf-shadow/print.png) · [Download interactive HTML](https://github.com/jumpervern/dotwake/releases/download/v0.1.0/leaf-shadow.html) |
 
-Open the extracted repository in Codex and ask: “Install the skill in `skills/dotwake` as a personal skill.” Start a new chat, attach a photo, and try:
+| Under the Brim | Under the Viaduct |
+| :--- | :--- |
+| [<img src="examples/under-the-brim/preview.gif" alt="Under the Brim — animated halftone study" width="270">](examples/under-the-brim/print.png) | [<img src="examples/viaduct-bend/preview.gif" alt="Under the Viaduct — animated halftone study" width="270">](examples/viaduct-bend/print.png) |
+| The finest dots go to the eyes, nose and mouth. The hat weave recedes; a little light crosses the brim and a few strands of hair move. | Distant windows fade so the curve of the deck and the dark bus windows establish depth. A band of light travels along the viaduct. |
+| [Value study](examples/under-the-brim/values.png) · [Print](examples/under-the-brim/print.png) · [Download interactive HTML](https://github.com/jumpervern/dotwake/releases/download/v0.1.0/under-the-brim.html) | [Value study](examples/viaduct-bend/values.png) · [Print](examples/viaduct-bend/print.png) · [Download interactive HTML](https://github.com/jumpervern/dotwake/releases/download/v0.1.0/viaduct-bend.html) |
 
-> Use $dotwake to make an interactive halftone print from this photo. Keep the silhouette and the space around it. Show me the value study first.
+*Lighthouse* is the original dark-paper prototype. The other three studies use the v0.1 skill’s standard blue ink on cream and include a composition recipe. The four studies share finished artwork; the source photographs are not included.
 
-You can ask for a static PNG only, change the ink and paper colors, or limit motion to a particular part of the scene. Each photo needs its own composition recipe; the included coordinates only fit the paper boat.
+## Try it on your photo
 
-## Reproduce the example
+In Codex, ask:
+
+> Install the skill at `skills/dotwake` from the GitHub repository `jumpervern/dotwake`.
+
+For this exact release, download the skill ZIP above, extract it, and ask Codex to install the enclosed `dotwake` folder. Start a new chat, attach a photo and try:
+
+> Use $dotwake on this portrait. Keep the gaze and the shape of the brim, and simplify the background. Show me the value study first, then make an interactive blue-ink print.
+
+Ask for a static print if that is all you need. Paper and ink colors are adjustable. The skill produces a value study and a PNG print; interactive HTML and a looping GIF are optional. On the interactive page, brush with a mouse or finger, or focus the canvas with Tab and press Enter for a demo. Space pauses or resumes. Reduced-motion preferences are respected.
+
+## Reproduce the paper boat
+
+[Paper Wake](examples/paper-boat/preview.gif) is a separate geometric example with both the [source drawing](examples/paper-boat/source.png) and its [recipe](examples/paper-boat/recipe.json). Use it to test the renderer without a private photo. For a different picture, the skill must first make a new recipe.
 
 From the repository root (Python 3, Pillow, NumPy):
 
@@ -36,6 +56,6 @@ npm install
 python3 skills/dotwake/scripts/preview.py build/paper-boat/interactive.html build/paper-boat/preview.gif --width 560 --fps 15
 ```
 
-[Example recipe](examples/paper-boat/recipe.json) · [Recipe reference (Chinese)](skills/dotwake/references/recipe.md)
+[Example recipe](examples/paper-boat/recipe.json) · [Recipe reference](skills/dotwake/references/recipe.en.md)
 
-Visual inspiration: the halftone landscape at [RicoUI Blocks](https://blocks.ricoui.com/). The paper boat illustration was drawn for this project.
+Visual inspiration: the halftone landscape at [RicoUI Blocks](https://blocks.ricoui.com/).

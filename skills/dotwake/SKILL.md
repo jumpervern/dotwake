@@ -1,8 +1,12 @@
 ---
 name: dotwake
 description: Turn a supplied photo into a simplified, recognizable halftone illustration, static or as an offline interactive ASCII-particle scene. Use for photo-to-dot restyling, dot-matrix artwork, or animating an existing halftone study; default to cream paper and blue ink.
+metadata:
+  version: "0.1.0"
 ---
 # Dotwake · 点醒
+
+[English recipe reference](references/recipe.en.md) · [中文画稿格式](references/recipe.md)
 
 先做取舍，再排点。默认纸色 `#F8F3E8`、墨色 `#194D99`；用户给的配色优先。用原照片约束外形，不把文字、标尺或虚构的物件当作“风格”强行加进去。
 
