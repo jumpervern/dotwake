@@ -1,0 +1,2 @@
+# Preserve the formatting of redistributed upstream license notices.
+docs/THIRD-PARTY.txt -whitespace

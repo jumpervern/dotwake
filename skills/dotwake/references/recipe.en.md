@@ -29,16 +29,13 @@ Write one UTF-8 JSON file per source image. Give coordinates in the oriented ima
 - **Motion.** Choose `none` (default), `sway` around a pivot, `sweep` for moving light, `flow` for water, or `pulse` for a small change in the dots. `amp` controls intensity, `direction` gives the sweep angle in degrees, and `phase` offsets a layer by a fraction of one cycle. A cycle (`period`) is 3–20 seconds. Only a visible `flow` layer responds to ripples.
 - **Demonstration.** Optional `demo` sets the two endpoints for a keyboard or GIF brush stroke. For water scenes, `waterDemo` must fall inside a visible water layer. Check playback on the actual subject, both while brushing and after release.
 
-From the skill directory, run:
+## Rendering and GIF export
+
+Run the binary in the installed skill's `bin` folder. Choose a new or empty output directory. Windows uses `dotwake.exe`.
 
 ```sh
-python3 scripts/render.py INPUT.png recipe.json NEW_OUTPUT_DIR --mode interactive
+./bin/dotwake render INPUT.png recipe.json NEW_OUTPUT_DIR --mode interactive
+./bin/dotwake preview NEW_OUTPUT_DIR/interactive.html NEW_PREVIEW.gif --width 400 --fps 15
 ```
 
-Use an empty or new output directory. Static mode writes a value study and a print; interactive mode also writes an offline HTML file. To export a GIF, run this with Pillow and Node 18+ with a resolvable `@napi-rs/canvas`:
-
-```sh
-python3 scripts/preview.py NEW_OUTPUT_DIR/interactive.html NEW_OUTPUT_DIR/preview.gif --width 400 --fps 15
-```
-
-If the host supplies Node separately, set `HALFTONE_NODE` to its executable and add the module root to `NODE_PATH`. The GIF uses the same drawing code as the HTML.
+Static mode produces the value study and print only. The HTML is self-contained and the GIF uses the same animation engine as the page. No additional runtimes are needed.

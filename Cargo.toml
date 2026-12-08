@@ -1,0 +1,19 @@
+[package]
+name = "dotwake"
+version = "0.1.1"
+edition = "2024"
+description = "Offline halftone printmaking for agents and people"
+
+[dependencies]
+anyhow = "1"
+base64 = "0.22"
+gif = "0.13"
+tiny-skia = { version = "0.11", default-features = false, features = ["std", "simd"] }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "gif", "tiff", "bmp"] }
+rquickjs = { version = "0.11", features = ["array-buffer"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }
+clap = { version = "4", features = ["derive"] }
+
+[profile.release]
+strip = true

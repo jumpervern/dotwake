@@ -21,8 +21,12 @@ UTF-8 JSON，坐标单位由 `space` 定义，例如旋正后的原图像素。�
 - 输出目录须为空或不存在；迭代时选一个新目录。脚本读取本地图像，保留输入文件。在分发前实际离线打开 HTML；静态 PNG 不依赖浏览器，HTML 不依赖服务或字体下载。
 
 ## 动图导出
-在完成互动 HTML 后运行：
+
+在已安装技能的目录运行（Windows 可执行文件名为 `dotwake.exe`）：
+
 ```sh
-python3 scripts/preview.py path/to/interactive.html path/to/preview.gif --width 400 --fps 15
+./bin/dotwake render INPUT.png recipe.json NEW_OUTPUT_DIR --mode interactive
+./bin/dotwake preview NEW_OUTPUT_DIR/interactive.html NEW_PREVIEW.gif --width 400 --fps 15
 ```
-另需 Node 18+ 和可解析的 `@napi-rs/canvas`。若宿主捆绑了这些依赖，使用其 Node，并把模块根目录放入 `NODE_PATH`，通过环境变量 `HALFTONE_NODE` 指定 Node 可执行文件。编码使用 Pillow。GIF 与网页共用同一个渲染器，会示范一次拨散并在循环前复位。若依赖不可用，保留已验证的静态或 HTML，并如实说明未导出 GIF。
+
+只要静态图时，第一条命令改用 `--mode static`。动图与网页使用同一套动作逻辑，包括拨散、复位和限定在水面的涟漪。不需要另外安装语言运行时。
