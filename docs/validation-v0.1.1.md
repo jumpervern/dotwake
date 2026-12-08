@@ -43,3 +43,7 @@ These checks use actual host discovery interfaces where available; they do not e
 Run `cargo test --release --locked` to compare the redistributable paper-boat drawing with the v0.1.0 gallery and exercise project installation, overwrite protection, static output and invalid input. To include the private fixtures, set `DOTWAKE_PHOTO_DIR` to a directory containing `image-1.png` (leaf), `image-2.png` (portrait) and `image-3.png` (viaduct). The integration tests check both PNGs, the complete parsed scene and the error and timing of each GIF frame. Golden files in `examples/` are the original published work; the release gallery contains freshly rendered Rust outputs.
 
 **简体中文：** 三张原始照片和纸舟均用原画稿重新渲染。与 v0.1.0 相比，八张 PNG 逐像素相同，四个网页的点位、动画参数和水面遮罩相同。450 帧 GIF 的时序完全一致，抗锯齿边缘和细小字符略有差别。五个 Rust 发布程序之间，四组 PNG 像素、网页场景数据和 GIF 文件完全一致。Windows 通过 Wine 测试，Antigravity 验证了安装目录，未验证登录后的会话。
+
+## v0.1.2 copy update
+
+The v0.1.2 release changes editorial text, skill metadata and the offline page controls. The rasterizer and motion engine are unchanged. All four inputs were rendered again using the packaged macOS ARM64 command: both PNG files and each complete GIF were byte-for-byte identical to v0.1.1, and the parsed scene data matched. The four generated pages and the separate Lighthouse prototype were checked in WebKit for both English and Simplified Chinese, accessible controls, and retention of the playback state when switching language. The five platform archives were rebuilt; the execution environments listed above refer to the v0.1.1 platform comparison.

@@ -1,8 +1,8 @@
 ---
 name: dotwake
-description: Turn a supplied photo into a recognizable halftone print or an offline interactive ASCII-particle scene. Use for photo-to-dot restyling, making value studies, or animating a halftone composition. Defaults to cream paper and blue ink.
+description: Simplify a supplied photo into a recognizable halftone print. Produce a static PNG or an offline interactive ASCII-particle scene, with an optional looping GIF. Use for photo-to-dot restyling, dot-matrix artwork, or animating a halftone study. Defaults to blue ink on cream paper; both colors are adjustable.
 metadata:
-  version: "0.1.1"
+  version: "0.1.2"
 ---
 # Dotwake · 点醒
 
