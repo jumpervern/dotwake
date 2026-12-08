@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>%%TITLE%%</title><style>
+*{box-sizing:border-box}body{margin:0;background:%%PAPER%%;color:%%INK%%;font:12px/1.4 ui-monospace,monospace}main{min-height:100vh;min-height:100svh;padding:8px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}main>*{width:min(100%,calc((100vh - 70px)*%%RATIO%%),1000px);width:min(100%,calc((100svh - 70px)*%%RATIO%%),1000px)}canvas{height:auto;aspect-ratio:%%RATIO%%;touch-action:none;cursor:crosshair;display:block}footer{display:flex;align-items:center;justify-content:space-between;min-height:36px;gap:.5em;border-top:1px solid currentColor}button{background:transparent;color:inherit;border:1px solid currentColor;border-radius:3px;padding:.25em .7em;cursor:pointer}:focus-visible{outline:2px solid currentColor}span{font-size:11px}
+</style></head><body><main><canvas role="button" tabindex="0" aria-label="划过主体拨散点阵；回车演示，空格暂停或播放"></canvas><footer><strong>%%TITLE%%</strong><span>划过画面</span><button type="button">暂停</button></footer></main>
+<script id="art" type="application/json">%%DATA%%</script><script>
+%%ENGINE%%
+const art=JSON.parse(document.getElementById('art').textContent),canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d',{alpha:false}),control=document.querySelector('button'),pref=matchMedia('(prefers-reduced-motion: reduce)'),s=halftoneScene(art,(width,height)=>Object.assign(document.createElement('canvas'),{width,height}));let t=0,last=0,raf=0,playing=!pref.matches,quiet=pref.matches,demo=null,touch=null;
+function draw(){s.frame(ctx,canvas.width,canvas.height,t,quiet)}
+function resize(){const r=canvas.getBoundingClientRect();canvas.width=Math.max(1,Math.round(r.width*Math.min(2,devicePixelRatio||1)));canvas.height=Math.round(canvas.width*art.h/art.w);draw()}
+function tick(now){if(!playing||document.hidden)return;if(!last||now-last>=32){if(last)t+=Math.min(.085,(now-last)/1000);last=now;
+ if(demo!==null){let u=Math.min(1,(t-demo)/1.25),a=art.demo[0],b=art.demo[1];s.mark(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u,t);if(u>=1){s.leave(t);demo=null;}}draw()}raf=requestAnimationFrame(tick)}
+function sync(){cancelAnimationFrame(raf);last=0;control.textContent=playing?'暂停':'播放';if(playing&&!document.hidden)raf=requestAnimationFrame(tick)}
+function toggle(){playing=!playing;if(playing)quiet=false;sync()}control.onclick=toggle;pref.addEventListener('change',()=>{playing=!pref.matches;quiet=pref.matches;s.leave(t);demo=null;draw();sync()});document.addEventListener('visibilitychange',sync);
+function pos(e){let r=canvas.getBoundingClientRect();return [(e.clientX-r.x)*art.w/r.width,(e.clientY-r.y)*art.h/r.height]}
+canvas.onpointerdown=e=>{if(!playing)return;let p=pos(e);demo=null;if(e.pointerType!=='mouse'){touch=e.pointerId;canvas.setPointerCapture(touch)}s.mark(...p,t);s.ripple(...p,t)};
+canvas.onpointermove=e=>{if(playing&&(e.pointerType==='mouse'||touch===e.pointerId)){demo=null;s.mark(...pos(e),t)}};
+canvas.onpointerleave=()=>s.leave(t);canvas.onpointercancel=()=>{touch=null;s.leave(t)};canvas.onpointerup=()=>{touch=null;s.leave(t)};
+canvas.onkeydown=e=>{if(e.code==='Space'){e.preventDefault();toggle()}else if(e.key==='Enter'&&playing){e.preventDefault();demo=t;if(art.waterDemo)s.ripple(...art.waterDemo,t)}};
+new ResizeObserver(resize).observe(canvas);resize();sync();
+</script></body></html>

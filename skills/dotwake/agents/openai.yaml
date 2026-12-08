@@ -1,0 +1,5 @@
+interface:
+  display_name: "Dotwake · 点醒"
+  short_description: "先提取照片主体与留白，再做奶白底蓝色半调插画与离线互动动画"
+  brand_color: "#194D99"
+  default_prompt: "用 $dotwake 将这张照片简化成奶白底、蓝色点阵的互动插画。"

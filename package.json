@@ -1,0 +1,7 @@
+{
+  "name": "dotwake",
+  "private": true,
+  "description": "Optional GIF export tools for Dotwake",
+  "engines": { "node": ">=18" },
+  "devDependencies": { "@napi-rs/canvas": "0.1.100" }
+}
